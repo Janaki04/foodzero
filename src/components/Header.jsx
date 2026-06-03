@@ -75,7 +75,7 @@ export default function Header() {
 
               <li className={`flex items-center font-serif text-4xl md:text-5xl lg:text-6xl tracking-wide transition-colors duration-300 ${activeTab === 'menu' ? 'text-[#5C6E1E]' : 'text-white hover:text-[#5C6E1E]/80'}`}>
                 <span className={`mr-3 font-sans text-2xl transition-opacity duration-300 ${activeTab === 'menu' ? 'opacity-100' : 'opacity-0'}`}>•</span>
-                <a href="/menu" onClick={() => handleNavClick('menu')}>MENU</a>
+                <a href="menu" onClick={() => handleNavClick('menu')}>MENU</a>
               </li>
               
               <li className="space-y-3">
