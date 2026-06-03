@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
+// 1. Import Link from react-router-dom to handle SPA transitions safely
+import { Link } from 'react-router-dom';
 import logo from "../assets/Logo.png";
 import nav from "../assets/NaviOpen.png";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  
   const [activeTab, setActiveTab] = useState('home'); 
-  
   const [isBlogDropdownOpen, setIsBlogDropdownOpen] = useState(true);
 
   const handleNavClick = (tabId) => {
@@ -22,7 +22,10 @@ export default function Header() {
     <>
       <header className="font-serif max-w-7xl mx-auto px-6 py-6 md:py-8 flex items-center justify-between relative z-40">
         <div className="flex items-center space-x-8">
-          <img className="h-10 w-auto object-contain" src={logo} alt="FoodZero Logo" />
+          {/* Wrapped the logo in a Link to seamlessly navigate back home */}
+          <Link to="/" onClick={() => handleNavClick('home')}>
+            <img className="h-10 w-auto object-contain cursor-pointer" src={logo} alt="FoodZero Logo" />
+          </Link>
           <button 
             onClick={() => setIsOpen(true)}
             className="text-white hover:opacity-80 transition-opacity focus:outline-none" 
@@ -45,6 +48,7 @@ export default function Header() {
         </div>
       </header>
 
+      {/* Fullscreen Overlay Menu panel block wrapper */}
       <div 
         className={`fixed inset-0 z-50 transition-all duration-500 ease-in-out bg-cover bg-center overflow-y-auto ${
           isOpen ? 'opacity-100 pointer-events-auto scale-100' : 'opacity-0 pointer-events-none scale-105'
@@ -68,14 +72,15 @@ export default function Header() {
           <nav className="w-full lg:col-span-7 space-y-6 md:space-y-8 text-left">
             <ul className="space-y-4 md:space-y-5">
               
+              {/* 2. Swapped native <a> anchors with <Link to="..."> components below */}
               <li className={`flex items-center font-serif text-4xl md:text-5xl lg:text-6xl tracking-wide transition-colors duration-300 ${activeTab === 'home' ? 'text-[#5C6E1E]' : 'text-white hover:text-[#5C6E1E]/80'}`}>
                 <span className={`mr-3 font-sans text-2xl transition-opacity duration-300 ${activeTab === 'home' ? 'opacity-100' : 'opacity-0'}`}>•</span>
-                <a href="/" onClick={() => handleNavClick('home')}>HOME</a>
+                <Link to="/" onClick={() => handleNavClick('home')}>HOME</Link>
               </li>
 
               <li className={`flex items-center font-serif text-4xl md:text-5xl lg:text-6xl tracking-wide transition-colors duration-300 ${activeTab === 'menu' ? 'text-[#5C6E1E]' : 'text-white hover:text-[#5C6E1E]/80'}`}>
                 <span className={`mr-3 font-sans text-2xl transition-opacity duration-300 ${activeTab === 'menu' ? 'opacity-100' : 'opacity-0'}`}>•</span>
-                <a href="menu" onClick={() => handleNavClick('menu')}>MENU</a>
+                <Link to="/menu" onClick={() => handleNavClick('menu')}>MENU</Link>
               </li>
               
               <li className="space-y-3">
@@ -91,21 +96,22 @@ export default function Header() {
                 
                 <div className={`grid transition-all duration-300 ease-in-out ${isBlogDropdownOpen ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0 pointer-events-none'}`}>
                   <ul className="overflow-hidden pl-8 space-y-2.5 text-white/70 font-light text-base md:text-lg tracking-wide border-l border-white/10 ml-2">
-                    <li><a href="#blog-1" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">1 Column</a></li>
-                    <li><a href="#blog-2" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">2 Columns</a></li>
-                    <li><a href="#blog-sidebar" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">Sidebar Post</a></li>
+                    {/* Keeps dropdown subitems routed relative to /blog */}
+                    <li><Link to="/blog" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">1 Column</Link></li>
+                    <li><Link to="/blog" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">2 Columns</Link></li>
+                    <li><Link to="/blog" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors block py-0.5">Sidebar Post</Link></li>
                   </ul>
                 </div>
               </li>
 
               <li className={`flex items-center font-serif text-4xl md:text-5xl lg:text-6xl tracking-wide transition-colors duration-300 ${activeTab === 'about' ? 'text-[#5C6E1E]' : 'text-white hover:text-[#5C6E1E]/80'}`}>
                 <span className={`mr-3 font-sans text-2xl transition-opacity duration-300 ${activeTab === 'about' ? 'opacity-100' : 'opacity-0'}`}>•</span>
-                <a href="/about" onClick={() => handleNavClick('about')}>ABOUT</a>
+                <Link to="/about" onClick={() => handleNavClick('about')}>ABOUT</Link>
               </li>
 
               <li className={`flex items-center font-serif text-4xl md:text-5xl lg:text-6xl tracking-wide transition-colors duration-300 ${activeTab === 'contact' ? 'text-[#5C6E1E]' : 'text-white hover:text-[#5C6E1E]/80'}`}>
                 <span className={`mr-3 font-sans text-2xl transition-opacity duration-300 ${activeTab === 'contact' ? 'opacity-100' : 'opacity-0'}`}>•</span>
-                <a href="/contact" onClick={() => handleNavClick('contact')}>CONTACT</a>
+                <Link to="/contact" onClick={() => handleNavClick('contact')}>CONTACT</Link>
               </li>
             </ul>
           </nav>
