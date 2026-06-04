@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+
 export default function Reservation() {
   const [date, setDate] = useState('2021-11-16'); 
   const [time, setTime] = useState('18:00');
@@ -74,6 +75,7 @@ export default function Reservation() {
 
           <div className="pt-2">
             <button
+             onClick={()=>toast.success("Reservation logged! We look forward to welcoming you soon!")}
               type="submit"
               className="bg-[#233000] text-[#EBF1E4] font-serif text-lg md:text-xl px-12 py-2 md:py-2 min-w-[220px] transition-all duration-300 hover:bg-[#344605] active:scale-[0.98] shadow-md"
             >

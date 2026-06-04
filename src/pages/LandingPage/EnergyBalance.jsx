@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import image from "../../assets/review(1).png"
 import image1 from "../../assets/review(2).png"
 import image2 from "../../assets/review(3).png"
+import { useNavigate } from 'react-router-dom';
 
 export default function EnergyBalance() {
+  const navigate=useNavigate()
+
   const [currentSlide, setCurrentSlide] = useState(2);
   const totalSlides = 3;
 
@@ -69,7 +72,7 @@ export default function EnergyBalance() {
                   {category.name}
                 </h3>
                 
-                      <div className="transform transition-transform duration-300 group-hover:translate-x-2 text-black">
+                      <div  onClick={()=>navigate("/menu")} className="transform transition-transform duration-300 group-hover:translate-x-2 text-black">
                           <svg
                               xmlns="http://www.w3.org/2000/svg"
                               fill="none"

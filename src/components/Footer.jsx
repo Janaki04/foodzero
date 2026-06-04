@@ -1,5 +1,7 @@
 import React from 'react';
 import { FaInstagram, FaTwitter, FaFacebookF, FaYoutube } from 'react-icons/fa';
+import { toast } from "react-toastify";
+
 
 export default function Footer() {
   return (
@@ -53,6 +55,7 @@ export default function Footer() {
                 />
               </div>
               <button
+              onClick={()=>toast.success("Email Subscribed.We look forward to welcoming you soon!")}
                 type="submit"
                 className="bg-[#5C6E1E] hover:bg-[#4a5918] text-white font-serif text-lg px-8 py-4 sm:py-0 tracking-wide transition-all duration-300 active:scale-[0.98]"
               >

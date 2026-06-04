@@ -46,7 +46,7 @@ export default function MenuList() {
       <section className="max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-2">
           <h2 className="text-4xl sm:text-5xl font-normal tracking-wide text-neutral-900">{menuData.starters.title}</h2>
-          <p className="text-xs sm:text-sm text-neutral-500 font-sans italic tracking-wide">{menuData.starters.description}</p>
+          <p className="text-xs sm:text-sm text-neutral-500 font-serif italic tracking-wide">{menuData.starters.description}</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -63,7 +63,7 @@ export default function MenuList() {
       <section className="max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-2">
           <h2 className="text-4xl sm:text-5xl font-normal tracking-wide text-neutral-900">{menuData.mains.title}</h2>
-          <p className="text-xs sm:text-sm text-neutral-500 font-sans italic tracking-wide">{menuData.mains.description}</p>
+          <p className="text-xs sm:text-sm text-neutral-500 font-serif italic tracking-wide">{menuData.mains.description}</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -80,7 +80,7 @@ export default function MenuList() {
       <section className="max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-2">
           <h2 className="text-4xl sm:text-5xl font-normal tracking-wide text-neutral-900">{menuData.pastries.title}</h2>
-          <p className="text-xs sm:text-sm text-neutral-500 font-sans italic tracking-wide">{menuData.pastries.description}</p>
+          <p className="text-xs sm:text-sm text-neutral-500 font-serif italic tracking-wide">{menuData.pastries.description}</p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -107,13 +107,13 @@ function MenuItem({ name, price, desc }) {
           <span className="text-xl sm:text-2xl font-normal text-left tracking-tight text-neutral-900 max-w-[80%] leading-snug">
             {name}
           </span>
-          <span className="text-lg sm:text-xl font-medium font-sans text-neutral-900 whitespace-nowrap pl-4">
+          <span className="text-lg sm:text-xl font-medium font-serif text-neutral-900 whitespace-nowrap pl-4">
             {price}
           </span>
         </div>
         <div className="w-full border-b border-dashed border-neutral-300 pt-1" />
       </div>
-      <p className="text-xs sm:text-sm font-light font-sans text-neutral-500 tracking-wide leading-relaxed text-left max-w-xl">
+      <p className="text-xs sm:text-sm font-light font-serif text-neutral-500 tracking-wide leading-relaxed text-left max-w-xl">
         {desc}
       </p>
     </div>
